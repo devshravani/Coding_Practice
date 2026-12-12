@@ -1,0 +1,27 @@
+using System;
+class Overloading
+{
+  public int Add(int a ,int b)
+  {
+    return a+b;
+  }
+  public double Add(double a,double b)
+  {
+    return a+b;
+  }
+  public int Add(int a,int b,int c)
+  {
+    return a+b+c;
+  }
+}
+class Program
+{
+    static void Main(string[] args)
+    {
+       Overloading num= new Overloading();
+       Console.WriteLine("Addition of integers : "+num.Add(3,4));
+       Console.WriteLine("Addition of Double : "+num.Add(2,4));
+       Console.WriteLine("Addition of Three Integers : "+num.Add(3,4,2));
+
+    }
+}
