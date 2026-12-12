@@ -1,0 +1,32 @@
+using System;
+
+class DemoClassObj
+{
+    // Adding a ? makes the string nullable and clears the warning
+    public string? name; 
+    public int rollNo;
+    public int marks;
+
+    public void display()
+    {
+        Console.WriteLine("Student name: " + name);
+        Console.WriteLine("Student roll no: " + rollNo);
+        Console.WriteLine("Student marks: " + marks);
+    }
+}
+
+// FIX: Capital 'P' in Program
+class Program 
+{
+    // FIX: Capital 'M' in Main
+    static void Main(string[] args) 
+    {
+        DemoClassObj s1 = new DemoClassObj();
+
+        s1.name = "Shravani";
+        s1.rollNo = 97;
+        s1.marks = 34;
+
+        s1.display();
+    }
+}
