@@ -1,0 +1,37 @@
+using System;
+using System.IO;
+
+class Program
+{
+    static void Main(String[] args)
+    {
+        string filePath = "students.txt";
+
+        //write stu names to file 
+        using (StreamWriter sw = new StreamWriter(filePath))
+        {
+            sw.WriteLine("Rahul");
+            sw.WriteLine("priya");
+            sw.WriteLine("Shashank");
+            sw.WriteLine("Ram");
+        }
+
+        Console.WriteLine("Student names written to file successfully.");
+
+        //Read names
+
+        using (StreamReader sr= new StreamReader(filePath))
+        {
+            String line;
+
+            Console.WriteLine("\nStudents Names: ");
+
+            while((line = sr.ReadLine())!=null)
+            {
+                Console.WriteLine(line);
+            }
+        }
+        Console.ReadLine();
+
+    }
+}
