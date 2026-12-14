@@ -1,0 +1,35 @@
+using System;
+//declare an interface
+interface Vehicle
+{
+    void start();
+}
+//Implement the interface in car class
+class Car:Vehicle
+{
+    public void start()
+    {
+        Console.WriteLine("Car starts with a key:");
+    }
+}
+
+//implement the interface in bike class
+class Bike:Vehicle
+{
+    public void start()
+    {
+        Console.WriteLine("Bike starts with a button");
+    }
+}
+
+class Program
+{
+    static void Main(String[] args)
+    {
+        Vehicle car = new Car();
+        Vehicle bike = new Bike();
+
+        car.start();
+        bike.start();
+    }
+}
