@@ -1,0 +1,46 @@
+using System;
+class Complex
+{
+    int real, imaginary;
+    public Complex(int r, int i)
+    {
+        real = r;
+        imaginary = i;
+    }
+
+        //overloading  the + operator
+        public static Complex operator+(Complex c1, Complex c2)
+        {
+            return new Complex(
+            c1.real + c2.real, 
+            c1.imaginary + c2.imaginary
+            );
+        }
+        public void display()
+        {
+            Console.WriteLine(real + " + "+imaginary+ " i");
+        }
+    }
+    class Program
+    {
+       static void Main(string[] args)
+        {
+            Complex c1= new Complex(3,4);
+            Complex c2 = new Complex(5,6);
+
+            Complex c3= c1+c2;
+
+            Console.WriteLine("First complex number");
+            c1.display();
+
+            Console.WriteLine("second complex number");
+            c2.display();
+
+            Console.WriteLine("sum: ");
+            c3.display();
+
+            Console.ReadLine();
+            
+
+        }
+    }
