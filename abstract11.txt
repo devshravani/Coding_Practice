@@ -1,0 +1,29 @@
+using System;
+abstract class Animal
+{
+    public abstract void sound();
+}
+class Dog:Animal
+{
+    public override void sound()
+    {
+        Console.WriteLine("Dog Barks");
+    }
+}
+class Cat:Animal
+{
+    public override void sound()
+    {
+        Console.WriteLine("Cats meoww");
+    }
+}
+class Program 
+{ 
+    static void Main(string[] args) 
+    { 
+        Dog d = new Dog(); 
+        Cat c = new Cat(); 
+        d.sound(); 
+        c.sound(); 
+    } 
+}
