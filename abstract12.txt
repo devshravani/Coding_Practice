@@ -1,0 +1,39 @@
+using System;
+//Interface
+interface IPayment
+{
+    void MakePayment();
+}
+//Abstract class
+abstract class PaymentBase
+{
+    public void DisplayMessage()
+    {
+        Console.WriteLine("Welcome to the payment System");
+    }
+    public abstract void ProcessPayment();
+}
+
+//Payment class using both
+class Payment : PaymentBase, IPayment
+{
+    public override void ProcessPayment()
+    {
+        Console.WriteLine("Processing Payment...");
+    }
+    public void MakePayment()
+    {
+        Console.WriteLine("Payment Completed successfully");
+    }
+}
+class Program
+{
+    static void Main(String[] args)
+    {
+        Payment p= new Payment();
+
+        p.DisplayMessage();
+        p.ProcessPayment();
+        p.MakePayment();
+    }
+}
