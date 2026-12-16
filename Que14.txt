@@ -1,0 +1,97 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace dotNet
+{
+    // The main application entry point container
+    static class Program
+    {
+        [STAThread]
+        static void Main()
+        {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            
+            // Runs the form directly
+            Application.Run(new MainForm()); 
+        }
+    }
+
+    // The Windows Form window logic
+    public class MainForm : Form
+    {
+        private CheckBox chkSubscribe;
+        private Button btnSubmit;
+        private Label lblMessage;
+
+        public MainForm()
+        {
+            InitializeCustomControls();
+        }
+
+        private void InitializeCustomControls()
+        {
+            // Windows Form Setup
+            this.Text = "Newsletter Subscription";
+            this.Size = new Size(350, 200);
+            this.StartPosition = FormStartPosition.CenterScreen;
+
+            // CheckBox configuration
+            chkSubscribe = new CheckBox();
+            chkSubscribe.Text = "Subscribe to Newsletter";
+            chkSubscribe.Location = new Point(30, 30);
+            chkSubscribe.AutoSize = true;
+            // Wire up the state-change event
+            chkSubscribe.CheckedChanged += ChkSubscribe_CheckedChanged;
+
+            // Button configuration
+            btnSubmit = new Button();
+            btnSubmit.Text = "Submit";
+            btnSubmit.Location = new Point(30, 70);
+            btnSubmit.Enabled = false; // Starts disabled
+            btnSubmit.Click += BtnSubmit_Click;
+
+            // Status Label configuration
+            lblMessage = new Label();
+            lblMessage.Text = "Please subscribe to enable submission.";
+            lblMessage.Location = new Point(30, 110);
+            lblMessage.AutoSize = true;
+            lblMessage.ForeColor = Color.Red;
+
+            // Inject controls into the form layout
+            this.Controls.Add(chkSubscribe);
+            this.Controls.Add(btnSubmit);
+            this.Controls.Add(lblMessage);
+        }
+
+        // This event fires whenever the CheckBox state toggles
+        private void ChkSubscribe_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chkSubscribe.Checked)
+            {
+                // Action 1: Show a prompt alert
+                MessageBox.Show("Thank you for choosing to subscribe!", "Subscription Confirmed", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                
+                // Action 2: Activate the action button
+                btnSubmit.Enabled = true;
+                
+                // UI Visual feedback
+                lblMessage.Text = "Ready to submit.";
+                lblMessage.ForeColor = Color.Green;
+            }
+            else
+            {
+                // Revert state if the user unchecks the selection
+                btnSubmit.Enabled = false;
+                lblMessage.Text = "Please subscribe to enable submission.";
+                lblMessage.ForeColor = Color.Red;
+            }
+        }
+
+        private void BtnSubmit_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Form submitted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+    }
+}
