@@ -1,0 +1,141 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace dotNet
+{
+    static class Program
+    {
+        [STAThread]
+        static void Main()
+        {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Application.Run(new CalculatorForm());
+        }
+    }
+
+    public class CalculatorForm : Form
+    {
+        TextBox txtNum1, txtNum2;
+        Button btnAdd, btnSub, btnMul, btnDiv;
+        Label lblResult;
+
+        public CalculatorForm()
+        {
+            InitializeControls();
+        }
+
+        private void InitializeControls()
+        {
+            // Form Setup
+            this.Text = "Simple Calculator";
+            this.Size = new Size(400, 300);
+            this.StartPosition = FormStartPosition.CenterScreen;
+
+            // First Number
+            Label lblNum1 = new Label();
+            lblNum1.Text = "Enter First Number:";
+            lblNum1.Location = new Point(30, 30);
+            lblNum1.AutoSize = true;
+
+            txtNum1 = new TextBox();
+            txtNum1.Location = new Point(180, 30);
+
+            // Second Number
+            Label lblNum2 = new Label();
+            lblNum2.Text = "Enter Second Number:";
+            lblNum2.Location = new Point(30, 70);
+            lblNum2.AutoSize = true;
+
+            txtNum2 = new TextBox();
+            txtNum2.Location = new Point(180, 70);
+
+            // Addition Button
+            btnAdd = new Button();
+            btnAdd.Text = "+";
+            btnAdd.Location = new Point(30, 120);
+            btnAdd.Click += (s, e) => Calculate('+');
+
+            // Subtraction Button
+            btnSub = new Button();
+            btnSub.Text = "-";
+            btnSub.Location = new Point(110, 120);
+            btnSub.Click += (s, e) => Calculate('-');
+
+            // Multiplication Button
+            btnMul = new Button();
+            btnMul.Text = "*";
+            btnMul.Location = new Point(190, 120);
+            btnMul.Click += (s, e) => Calculate('*');
+
+            // Division Button
+            btnDiv = new Button();
+            btnDiv.Text = "/";
+            btnDiv.Location = new Point(270, 120);
+            btnDiv.Click += (s, e) => Calculate('/');
+
+            // Result Label
+            lblResult = new Label();
+            lblResult.Text = "Result: ";
+            lblResult.Location = new Point(30, 180);
+            lblResult.AutoSize = true;
+            lblResult.Font = new Font("Arial", 12, FontStyle.Bold);
+
+            // Add Controls to Form
+            this.Controls.Add(lblNum1);
+            this.Controls.Add(txtNum1);
+            this.Controls.Add(lblNum2);
+            this.Controls.Add(txtNum2);
+            this.Controls.Add(btnAdd);
+            this.Controls.Add(btnSub);
+            this.Controls.Add(btnMul);
+            this.Controls.Add(btnDiv);
+            this.Controls.Add(lblResult);
+        }
+
+        // Calculation Method
+        private void Calculate(char operation)
+        {
+            double num1, num2, result;
+
+            if (!double.TryParse(txtNum1.Text, out num1) ||
+                !double.TryParse(txtNum2.Text, out num2))
+            {
+                MessageBox.Show("Please enter valid numbers!");
+                return;
+            }
+
+            switch (operation)
+            {
+                case '+':
+                    result = num1 + num2;
+                    break;
+
+                case '-':
+                    result = num1 - num2;
+                    break;
+
+                case '*':
+                    result = num1 * num2;
+                    break;
+
+                case '/':
+                    if (num2 == 0)
+                    {
+                        MessageBox.Show("Cannot divide by zero!");
+                        return;
+                    }
+
+                    result = num1 / num2;
+                    break;
+
+                default:
+                    return;
+            }
+
+            lblResult.Text = "Result: " + result;
+        }
+    }
+}
+
