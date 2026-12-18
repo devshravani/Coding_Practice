@@ -1,0 +1,94 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace dotnet
+{
+    static class Program
+    {
+        [STAThread]
+            static void Main()
+            {
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                Application.Run(new SquareForm());
+            }
+    }
+
+        public class SquareForm:Form
+        {
+            TextBox txtNumber;
+            Button btnCalculate;
+            Label lblResult;
+
+            public SquareForm()
+            {
+                InitializeControls();
+            }
+            private void InitializeControls()
+            {
+                //Form setup
+                this.Text = "Square Calculator";
+                this.Size = new Size(350,220);
+                this.StartPosition = FormStartPosition.CenterScreen;
+
+                // Input Label
+            Label lblNumber = new Label();
+            lblNumber.Text = "Enter a Number:";
+            lblNumber.Location = new Point(30, 30);
+            lblNumber.AutoSize = true;
+
+                //Input Textbox
+                txtNumber = new TextBox();
+                txtNumber.Location = new Point(150,30);
+
+                //calculate button
+                btnCalculate = new Button();
+                btnCalculate.Text = "Calculate";
+                btnCalculate.Location = new Point(100,75);
+                btnCalculate.Click += BtnCalculate_Click;
+
+                //result label
+                lblResult = new Label();
+                lblResult.Text = "Square: ";
+                lblResult.Location = new Point(30,130);
+                lblResult.AutoSize = true;
+                lblResult.Font = new Font("Arial" , 12, FontStyle.Bold);
+
+                //add Controls to form
+                this.Controls.Add(lblNumber);
+                this.Controls.Add(txtNumber);
+                this.Controls.Add(btnCalculate);
+                this.Controls.Add(lblResult);
+
+            }
+
+            //calculate button click event
+            private void BtnCalculate_Click(object sender, EventArgs e)
+            {
+                try
+                {
+                    //Convert input into a no
+                    double number = Convert.ToDouble(txtNumber.Text);
+
+                    //calculateSquare
+                    double square = number*number;
+
+                    //display
+                    lblResult.Text = "Square: "+square;
+                }
+                catch(FormatException)
+                {
+                    MessageBox.Show("pls Enter a valid number! ", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                catch(OverflowException)
+                {
+                    MessageBox.Show("The Entered number is too large! ", "OverFlow Error",MessageBoxButtons.OK,MessageBoxIcon.Error);
+                }
+                catch(Exception ex)
+                {
+                    MessageBox.Show("An unexpected error occured: "+ex.Message, "Error",MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+    }
