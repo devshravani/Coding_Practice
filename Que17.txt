@@ -1,0 +1,51 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+using MySql.Data.MySqlClient;
+
+class Program
+{
+    [STAThread]
+    static void Main()
+    {
+        Application.EnableVisualStyles();
+        Form form = new Form();
+        form.Text = "Mysql Database Connection";
+        form.Size = new Size(400,200);
+
+        Button btnConnect = new Button();
+        btnConnect.Text = "Connect to Database";
+        btnConnect.Location = new Point(100,60);
+        btnConnect.Size = new Size(180,40);
+
+        btnConnect.Click += (sender , e) =>
+        {
+            string connectionString =
+            "server = localhost; database = Students; uid = root; pwd = Shravani09;";
+
+            try
+            {
+                using (MySqlConnection con = new MySqlConnection(connectionString))
+
+                {
+                    con.Open();
+                    string query = "SELECT COUNT(*) FROM Students";
+
+                    MySqlCommand cmd = new MySqlCommand(query, con);
+
+                    int count = Convert.ToInt32(cmd.ExecuteScalar());
+
+                    MessageBox.Show("Database Connected Successfully!\n" + "Total Students: "+count);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Connection Failed : "+ex.Message);
+            }
+        };
+
+        form.Controls.Add(btnConnect);
+        Application.Run(form);
+
+    }
+}
