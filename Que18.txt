@@ -1,0 +1,58 @@
+using System;
+using System.Data;
+using System.Drawing;
+using System.Windows.Forms;
+using MySql.Data.MySqlClient;
+
+class Program
+{
+    [STAThread]
+    static void Main()
+    {
+        Application.EnableVisualStyles();
+
+        Form form = new Form();
+        form.Text = "Employee Records";
+        form.Size = new Size(700,400);
+
+        DataGridView dataGridView = new DataGridView();
+        dataGridView.Location = new Point(20,20);
+        dataGridView.Size = new Size(640,250);
+        dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+        Button btnLoad = new Button();
+         btnLoad.Text = "Load Employees";
+          btnLoad.Location = new Point(250,290);
+           btnLoad.Size = new Size(150,40);
+
+            btnLoad.Click += (sender, e) => {
+                string connectionString = "server = localhost; database = EmployeeDB; uid = root; pwd = Shravani09;";
+
+                try
+                {
+                using (MySqlConnection con = new MySqlConnection(connectionString))
+                {
+                    string query = "SELECT * FROM Employees";
+
+                    MySqlDataAdapter adapter = new MySqlDataAdapter(query,con);
+
+                    DataTable table = new DataTable();
+
+                    adapter.Fill(table);
+
+                    dataGridView.DataSource = table;
+
+                    MessageBox.Show("Employee record loaded successfully");
+                }
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show("Error: "+ ex.Message);
+            }
+        };
+        form.Controls.Add(dataGridView);
+        form.Controls.Add(btnLoad);
+
+        Application.Run(form);
+     }
+}
