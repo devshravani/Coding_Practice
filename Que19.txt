@@ -1,0 +1,65 @@
+using System;
+
+//declare a delegate
+delegate void NotifyHandler(string message);
+
+class BankAccount
+{
+    public double Balance;
+
+    public double MinimumBalance = 1000;
+
+    //declare an event
+    public event NotifyHandler LowBalance;
+
+    //constru
+    public BankAccount(double balance)
+    {
+        Balance = balance;
+    }
+
+    //method to withdraw money 
+    public void Withdraw(double amount)
+    {
+        if(amount > Balance)
+        {
+            Console.WriteLine("Insufficient Balance!");
+            return;
+        }
+
+        Balance = Balance -amount;
+
+        Console.WriteLine("Withdraw successful ! ");
+        Console.WriteLine("Remaining Balance : "+ Balance);
+
+        //Check minimum balance
+        if(Balance < MinimumBalance)
+        {
+            LowBalance?.Invoke("Warning ! Your account balance is below rs 1000");
+        }
+    }
+}
+
+class Program
+{
+    //event handler method
+    static void ShowMessage(string message)
+    {
+        Console.WriteLine(message);
+    }
+    static void Main()
+    {
+        BankAccount acc = new BankAccount(5000);
+
+        //subscribe to the event
+        acc.LowBalance += ShowMessage;
+
+        Console.WriteLine("Initial Balance : "+acc.Balance);
+
+        Console.Write("Enter withdraw amount: ");
+        double amount = Convert.ToDouble(Console.ReadLine());
+
+        acc.Withdraw(amount);
+    }
+
+}
